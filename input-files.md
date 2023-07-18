@@ -46,3 +46,9 @@ All of the columns are used and expect data in a specific format as shown in the
 | 91 | TG91 WW BM | Group Call | None | TRUE | TRUE | BM | 1 | FALSE |
 | 920 | TG920 DACH BM | Group Call | None | TRUE | TRUE | BM | 1 | FALSE |
 | 400 | TG400 UA trennen | Group Call | None | FALSE | TRUE | I2 | 1 | FALSE |
+
+**Caution:** If there are talkgroups mentioned in [[defaults-file|defaults files]] `/defaults/Channel.csv`, then those talkgroups must be present in `/input/talkgroups.csv`. The Program creates a talk group name that consists of the rows `{Network}-{Radio ID}-{Name}`.
+
+i.e. "I2-9-LOKAL" in `/defaults/Channel.csv` requires this line in `/input/talkgroups.csv`:
+
+`9,LOKAL,Group Call,None,TRUE,TRUE,I2,2,TRUE`
